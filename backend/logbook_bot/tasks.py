@@ -28,6 +28,7 @@ from .database import (
     delete_session,
     fetch_entry,
     fetch_week_entries,
+    get_connection,
     get_session,
     init_db,
     iter_active_sessions,
@@ -238,9 +239,9 @@ def _build_summary_html(settings: Settings, llm_text: str, entries: list) -> Non
     )
     alkohol_days = sum(1 for e in entries if (e["alkohol"] or "").lower() == "ja")
 
-    def bar(val, max_val=10, color="#4f86f7"):
+    def bar(val, max_val=5, color="#4f86f7"):
         pct = int((val / max_val) * 100) if val else 0
-        return f'<div class="bar-wrap"><div class="bar" style="width:{pct}%;background:{color}"></div><span>{val}/10</span></div>'
+        return f'<div class="bar-wrap"><div class="bar" style="width:{pct}%;background:{color}"></div><span>{val}/{max_val}</span></div>'
 
     rows = ""
     for e in entries:
@@ -356,11 +357,11 @@ def send_sunday_summary(settings: Settings) -> None:
     # Build structured data for Mistral
     data_block = "\n".join(
         f"- {e['datum']}:\n"
-        f"  Stimmung={e['stimmung']}/10, Stress={e['stress_wert']}/10"
+        f"  Stimmung={e['stimmung']}/5, Stress={e['stress_wert']}/5"
         + (f" (was: {e['stress_text']})" if e['stress_text'] else "") +
-        f", Angst={e['angst_wert']}/10"
+        f", Angst={e['angst_wert']}/5"
         + (f" (was: {e['angst_text']})" if e['angst_text'] else "") +
-        f", Schlaf={e['schlaf']}/10\n"
+        f", Schlaf={e['schlaf']}/5\n"
         f"  Essen={e['abendessen']}, Alkohol={e['alkohol']}"
         + (f" ({e['alkohol_text']})" if e['alkohol_text'] else "") +
         f", Sport={e['sport']}\n"
@@ -368,7 +369,7 @@ def send_sunday_summary(settings: Settings) -> None:
         for e in entries
     )
     total = len(entries)
-    prompt = f"""Du bist ein erfahrener Gesundheitscoach und Datenanalyst. Analysiere die folgenden persönlichen Tagebuchdaten der letzten Woche sehr sorgfältig und erstelle eine tiefgehende, strukturierte Wochenanalyse auf Deutsch. Alle numerischen Skalen gehen von 1–10 (10 = maximal/besser).
+    prompt = f"""Du bist ein erfahrener Gesundheitscoach und Datenanalyst. Analysiere die folgenden persönlichen Tagebuchdaten der letzten Woche sehr sorgfältig und erstelle eine tiefgehende, strukturierte Wochenanalyse auf Deutsch. Alle numerischen Skalen gehen von 1–5 (5 = maximal/besser).
 
 DATEN ({total} Tage):
 {data_block}

@@ -10,13 +10,13 @@ Architektur identisch mit dem `.briefing-assistant` (Docker Backend + nginx).
 
 ## Stack
 
-| Komponente | Tech |
-|---|---|
-| Bot & Scheduler | Python 3.12, Requests, APScheduler |
-| Datenbank | SQLite (WAL-Modus) |
+| Komponente        | Tech                                           |
+| ----------------- | ---------------------------------------------- |
+| Bot & Scheduler   | Python 3.12, Requests, APScheduler             |
+| Datenbank         | SQLite (WAL-Modus)                             |
 | LLM Wochenanalyse | Mistral AI online API (`mistral-large-latest`) |
-| Webserver | nginx 1.25 |
-| Runtime | Docker Compose |
+| Webserver         | nginx 1.25                                     |
+| Runtime           | Docker Compose                                 |
 
 ---
 
@@ -112,21 +112,21 @@ docker compose logs -f logbook-backend
 
 ## Fragebogen (13 Fragen, bedingte Folgen)
 
-| # | Frage | Bedingung |
-|---|---|---|
-| 1 | Stimmung (1–10) | immer |
-| 2 | Stress (1–10) | immer |
-| 3 | Was stresst dich? | nur wenn Stress ≥ 2 |
-| 4 | Angst (1–10) | immer |
-| 5 | Welche Ängste? | nur wenn Angst ≥ 2 |
-| 6 | Schlaf (1–10) | immer |
-| 7 | Was gegessen gestern? | immer |
-| 8 | Alkohol? (Ja/Nein) | immer |
-| 9 | Was / wie viel Alkohol? | nur wenn Alkohol = Ja |
-| 10 | Sport gestern? | immer |
-| 11 | Zyklustag | immer |
-| 12 | Hautzustand | immer |
-| 13 | Foto 📸 | immer |
+| #   | Frage                   | Bedingung             |
+| --- | ----------------------- | --------------------- |
+| 1   | Stimmung (1–5)          | immer                 |
+| 2   | Stress (1–5)            | immer                 |
+| 3   | Was stresst dich?       | nur wenn Stress ≥ 2   |
+| 4   | Angst (1–5)             | immer                 |
+| 5   | Welche Ängste?          | nur wenn Angst ≥ 2    |
+| 6   | Schlaf (1–5)            | immer                 |
+| 7   | Was gegessen gestern?   | immer                 |
+| 8   | Alkohol? (Ja/Nein)      | immer                 |
+| 9   | Was / wie viel Alkohol? | nur wenn Alkohol = Ja |
+| 10  | Sport gestern?          | immer                 |
+| 11  | Zyklustag               | immer                 |
+| 12  | Hautzustand             | immer                 |
+| 13  | Foto 📸                 | immer                 |
 
 **Wichtig:** Keine Nachfragen, keine Erklärungen. Jede Antwort wird direkt  
 gespeichert und die nächste Frage folgt sofort.
@@ -162,13 +162,13 @@ CREATE TABLE daily_log (
 
 ## Zuverlässigkeitsfixes gegenüber openclaw-Version
 
-| Problem | Lösung |
-|---|---|
-| Bot stoppte nach Frage 1 | Session wird erst nach **erfolgreichem** Senden aktualisiert |
-| 409 Conflict mit openclaw | Eigener Token, Datei-Lock verhindert Doppelstart |
-| Stale Updates beim Start | `_drop_pending()` verwirft alte Nachrichten beim Boot |
-| Kein Retry bei Telegram-Fehlern | 3 Versuche mit exponentiellem Backoff |
-| SQLite Concurrent Access | WAL-Modus aktiviert |
+| Problem                         | Lösung                                                       |
+| ------------------------------- | ------------------------------------------------------------ |
+| Bot stoppte nach Frage 1        | Session wird erst nach **erfolgreichem** Senden aktualisiert |
+| 409 Conflict mit openclaw       | Eigener Token, Datei-Lock verhindert Doppelstart             |
+| Stale Updates beim Start        | `_drop_pending()` verwirft alte Nachrichten beim Boot        |
+| Kein Retry bei Telegram-Fehlern | 3 Versuche mit exponentiellem Backoff                        |
+| SQLite Concurrent Access        | WAL-Modus aktiviert                                          |
 
 ---
 

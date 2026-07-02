@@ -28,13 +28,13 @@ class Question:
 QUESTIONS: list[Question] = [
     Question(
         key="stimmung",
-        prompt="Wie ist deine Stimmung heute? (1–10)",
+        prompt="Wie ist deine Stimmung heute? (1–5)",
         kind="scale",
         ack="✓",
     ),
     Question(
         key="stress_wert",
-        prompt="Wie hoch ist dein Stress heute? (1–10)",
+        prompt="Wie hoch ist dein Stress heute? (1–5)",
         kind="scale",
         ack="✓",
     ),
@@ -47,7 +47,7 @@ QUESTIONS: list[Question] = [
     ),
     Question(
         key="angst_wert",
-        prompt="Wie hoch ist deine Angst heute? (1–10)",
+        prompt="Wie hoch ist deine Angst heute? (1–5)",
         kind="scale",
         ack="✓",
     ),
@@ -60,7 +60,7 @@ QUESTIONS: list[Question] = [
     ),
     Question(
         key="schlaf",
-        prompt="Wie geschlafen? (1–10)",
+        prompt="Wie geschlafen? (1–5)",
         kind="scale",
         ack="✓",
     ),
